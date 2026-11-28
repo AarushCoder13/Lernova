@@ -57,11 +57,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess, onBackToHome })
             onClick={onBackToHome}
             className="inline-flex items-center gap-3 cursor-pointer group mb-3"
           >
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-0.5 shadow-glow-blue flex items-center justify-center">
-              <div className="w-full h-full bg-learnova-navy-950 rounded-[14px] flex items-center justify-center">
-                <BookOpen className="w-6 h-6 text-blue-400" />
-              </div>
-            </div>
+            <img
+              src="/logo.png"
+              alt={BRAND.NAME}
+              className="w-14 h-14 rounded-2xl object-contain shadow-glow-blue border border-blue-500/30 shrink-0"
+            />
             <div className="text-left">
               <span className="text-2xl font-black tracking-wider text-white">
                 {BRAND.NAME}

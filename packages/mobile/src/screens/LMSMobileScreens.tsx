@@ -20,9 +20,11 @@ export const SplashScreen: React.FC<{ onFinish: () => void }> = ({ onFinish }) =
   return (
     <View style={styles.splashContainer}>
       <View style={styles.splashGlow} />
-      <View style={styles.splashLogo}>
-        <Text style={styles.splashLetter}>L</Text>
-      </View>
+      <Image
+        source={require('../../assets/logo.png')}
+        style={{ width: 104, height: 104, borderRadius: 24, marginBottom: 16 }}
+        resizeMode="contain"
+      />
       <Text style={styles.splashTitle}>LEARNOVA</Text>
       <Text style={styles.splashTagline}>Learning. Without Limits.</Text>
       <TouchableOpacity style={styles.splashBtn} onPress={onFinish}>
@@ -51,9 +53,11 @@ export const LoginScreen: React.FC<{ onLoginSuccess: () => void }> = ({ onLoginS
 
   return (
     <ScrollView style={styles.screenContainer} contentContainerStyle={styles.loginContent}>
-      <View style={styles.brandBadge}>
-        <Text style={styles.brandBadgeText}>L</Text>
-      </View>
+      <Image
+        source={require('../../assets/logo.png')}
+        style={{ width: 72, height: 72, borderRadius: 18, alignSelf: 'center', marginBottom: 16 }}
+        resizeMode="contain"
+      />
       <Text style={styles.loginHeading}>Sign in to LEARNOVA</Text>
       <Text style={styles.loginSub}>Enter your Indian mobile number (+91)</Text>
 

@@ -48,9 +48,11 @@ export const NamePromptModal: React.FC<NamePromptModalProps> = ({ isOpen, onClos
         <div className="absolute -top-12 -right-12 w-36 h-36 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="text-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center mx-auto mb-3 shadow-glow-blue">
-            <Sparkles className="w-7 h-7 text-blue-400" />
-          </div>
+          <img
+            src="/logo.png"
+            alt="LEARNOVA Logo"
+            className="w-16 h-16 rounded-2xl mx-auto mb-3 shadow-glow-blue border border-blue-500/30 object-contain"
+          />
           <h2 className="text-xl font-bold text-white">Welcome to LEARNOVA</h2>
           <p className="text-xs text-slate-400 mt-1">
             Please enter your name to personalize your portal and certificates.

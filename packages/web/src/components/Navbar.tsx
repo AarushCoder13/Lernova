@@ -11,11 +11,11 @@ export const Navbar: React.FC = () => {
       <div className="px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand / Logo */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-0.5 shadow-glow-blue flex items-center justify-center">
-            <div className="w-full h-full bg-learnova-navy-900 rounded-[10px] flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-blue-400" />
-            </div>
-          </div>
+          <img
+            src="/logo.png"
+            alt={BRAND.NAME}
+            className="w-10 h-10 rounded-xl object-contain shadow-glow-blue border border-blue-500/30 shrink-0"
+          />
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xl font-extrabold tracking-wider bg-gradient-to-r from-white via-slate-100 to-blue-400 bg-clip-text text-transparent">
