@@ -31,36 +31,36 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterDashboard, onGo
     <div className="min-h-screen bg-learnova-navy-950 text-white flex flex-col selection:bg-blue-600 selection:text-white">
       {/* Top Navigation */}
       <header className="border-b border-slate-800/80 bg-learnova-navy-900/60 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <img
               src="/logo.png"
               alt={BRAND.NAME}
-              className="w-12 h-12 rounded-2xl object-contain shadow-glow-blue border border-blue-500/30 shrink-0"
+              className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-glow-blue border border-blue-500/30 shrink-0"
             />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-blue-400 bg-clip-text text-transparent">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-100 to-blue-400 bg-clip-text text-transparent">
                   {BRAND.NAME}
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
                   SaaS 2.0
                 </span>
               </div>
-              <p className="text-xs text-slate-400 font-medium">{BRAND.TAGLINE}</p>
+              <p className="hidden sm:block text-xs text-slate-400 font-medium">{BRAND.TAGLINE}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={handleNavigateToLogin}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 transition"
+              className="px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 transition"
             >
               Sign In
             </button>
             <button
               onClick={handleNavigateToLogin}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-glow-blue flex items-center gap-2"
+              className="hidden sm:flex px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-glow-blue items-center gap-2"
             >
               <span>Admin Access</span>
               <ArrowRight className="w-4 h-4" />
@@ -70,25 +70,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterDashboard, onGo
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-16 pb-24 overflow-hidden">
+      <section className="relative pt-12 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
         {/* Glow backdrop circles */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute top-1/3 left-1/3 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none" />
 
-        <div className="max-w-6xl mx-auto px-4 text-center relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-300">
-            <Sparkles className="w-4 h-4 text-blue-400" />
-            Single-Institute Coaching & Learning Cloud
+        <div className="max-w-6xl mx-auto px-4 text-center relative z-10 space-y-5 sm:space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] sm:text-xs font-semibold text-blue-300">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 shrink-0" />
+            <span>Single-Institute Coaching & Learning Cloud</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.1]">
+          <h1 className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.15]">
             Transforming Coaching Operations.{' '}
             <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500 bg-clip-text text-transparent">
               {BRAND.TAGLINE}
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
             The next-generation coaching management platform built for institute owners, faculty, and scholars. Integrated attendance, batch scheduling, fee invoicing, and homework pipelines.
           </p>
 

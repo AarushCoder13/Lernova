@@ -411,28 +411,30 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ currentTab }
           </div>
 
           <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
-                <tr>
-                  <th className="p-4">Session Date</th>
-                  <th className="p-4">Course</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Notes</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {attendance.map((rec) => (
-                  <tr key={rec.id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="p-4 font-mono text-slate-300">{formatDate(rec.date)}</td>
-                    <td className="p-4 font-semibold text-white">{rec.course_title}</td>
-                    <td className="p-4">
-                      <StatusBadge status={rec.status} />
-                    </td>
-                    <td className="p-4 text-slate-400">{rec.notes || 'Recorded on time'}</td>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[500px] text-left text-xs">
+                <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                  <tr>
+                    <th className="p-4">Session Date</th>
+                    <th className="p-4">Course</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Notes</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {attendance.map((rec) => (
+                    <tr key={rec.id} className="hover:bg-slate-800/30 transition-colors">
+                      <td className="p-4 font-mono text-slate-300">{formatDate(rec.date)}</td>
+                      <td className="p-4 font-semibold text-white">{rec.course_title}</td>
+                      <td className="p-4">
+                        <StatusBadge status={rec.status} />
+                      </td>
+                      <td className="p-4 text-slate-400">{rec.notes || 'Recorded on time'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
@@ -523,32 +525,34 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({ currentTab }
           </h2>
 
           <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
-                <tr>
-                  <th className="p-4">Receipt ID</th>
-                  <th className="p-4">Item Title</th>
-                  <th className="p-4">Amount</th>
-                  <th className="p-4">Date</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Provider</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {payments.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="p-4 font-mono text-slate-300">{p.id}</td>
-                    <td className="p-4 font-semibold text-white">{p.item_title}</td>
-                    <td className="p-4 font-bold text-white">{formatCurrency(p.amount)}</td>
-                    <td className="p-4 text-slate-400">{formatDate(p.created_at)}</td>
-                    <td className="p-4">
-                      <StatusBadge status={p.status} />
-                    </td>
-                    <td className="p-4 uppercase text-slate-400 font-semibold">{p.provider}</td>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] text-left text-xs">
+                <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                  <tr>
+                    <th className="p-4">Receipt ID</th>
+                    <th className="p-4">Item Title</th>
+                    <th className="p-4">Amount</th>
+                    <th className="p-4">Date</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Provider</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {payments.map((p) => (
+                    <tr key={p.id} className="hover:bg-slate-800/30 transition-colors">
+                      <td className="p-4 font-mono text-slate-300">{p.id}</td>
+                      <td className="p-4 font-semibold text-white">{p.item_title}</td>
+                      <td className="p-4 font-bold text-white">{formatCurrency(p.amount)}</td>
+                      <td className="p-4 text-slate-400">{formatDate(p.created_at)}</td>
+                      <td className="p-4">
+                        <StatusBadge status={p.status} />
+                      </td>
+                      <td className="p-4 uppercase text-slate-400 font-semibold">{p.provider}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

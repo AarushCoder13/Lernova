@@ -553,7 +553,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ currentTab }
           </div>
 
           <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[650px] text-left text-xs">
               <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
                 <tr>
                   <th className="p-4">Scholar</th>
@@ -638,6 +639,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ currentTab }
                 })}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       )}

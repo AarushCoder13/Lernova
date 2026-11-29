@@ -375,7 +375,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentTab }) =>
           </div>
 
           <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-left text-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left text-xs">
               <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
                 <tr>
                   <th className="p-4">Scholar</th>
@@ -456,6 +457,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentTab }) =>
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       )}
@@ -556,7 +558,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentTab }) =>
           <div className="space-y-2">
             <h3 className="text-sm font-bold text-white">All Subscribers & Entitlements</h3>
             <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-              <table className="w-full text-left text-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[700px] text-left text-xs">
                 <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
                   <tr>
                     <th className="p-4">Scholar</th>
@@ -614,6 +617,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentTab }) =>
                   })}
                 </tbody>
               </table>
+              </div>
             </div>
           </div>
         </div>
@@ -646,32 +650,34 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentTab }) =>
           </div>
 
           <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
-                <tr>
-                  <th className="p-4">Date</th>
-                  <th className="p-4">Scholar</th>
-                  <th className="p-4">Course</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Notes</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {attendance
-                  .filter((a) => !selectedCourseFilter || a.course_id === selectedCourseFilter)
-                  .map((rec) => (
-                    <tr key={rec.id} className="hover:bg-slate-800/30 transition-colors">
-                      <td className="p-4 font-mono text-slate-300">{formatDate(rec.date)}</td>
-                      <td className="p-4 font-bold text-white">{rec.student_name}</td>
-                      <td className="p-4 text-slate-300">{rec.course_title}</td>
-                      <td className="p-4">
-                        <StatusBadge status={rec.status} />
-                      </td>
-                      <td className="p-4 text-slate-400">{rec.notes || '—'}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[600px] text-left text-xs">
+                <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                  <tr>
+                    <th className="p-4">Date</th>
+                    <th className="p-4">Scholar</th>
+                    <th className="p-4">Course</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Notes</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {attendance
+                    .filter((a) => !selectedCourseFilter || a.course_id === selectedCourseFilter)
+                    .map((rec) => (
+                      <tr key={rec.id} className="hover:bg-slate-800/30 transition-colors">
+                        <td className="p-4 font-mono text-slate-300">{formatDate(rec.date)}</td>
+                        <td className="p-4 font-bold text-white">{rec.student_name}</td>
+                        <td className="p-4 text-slate-300">{rec.course_title}</td>
+                        <td className="p-4">
+                          <StatusBadge status={rec.status} />
+                        </td>
+                        <td className="p-4 text-slate-400">{rec.notes || '—'}</td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
@@ -797,36 +803,38 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ currentTab }) =>
           </div>
 
           <div className="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
-                <tr>
-                  <th className="p-4">Transaction ID</th>
-                  <th className="p-4">Scholar</th>
-                  <th className="p-4">Item / Plan</th>
-                  <th className="p-4">Amount</th>
-                  <th className="p-4">Provider</th>
-                  <th className="p-4">Status</th>
-                  <th className="p-4">Signature</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/80">
-                {payments.map((p) => (
-                  <tr key={p.id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="p-4 font-mono text-slate-300">{p.id}</td>
-                    <td className="p-4 font-bold text-white">{p.student_name}</td>
-                    <td className="p-4 text-slate-300">{p.item_title}</td>
-                    <td className="p-4 font-bold text-white">{formatCurrency(p.amount)}</td>
-                    <td className="p-4 uppercase text-slate-400 font-semibold">{p.provider}</td>
-                    <td className="p-4">
-                      <StatusBadge status={p.status} />
-                    </td>
-                    <td className="p-4 font-mono text-[10px] text-emerald-400">
-                      {p.signature ? 'Verified' : 'Pending'}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[700px] text-left text-xs">
+                <thead className="bg-learnova-navy-850 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                  <tr>
+                    <th className="p-4">Transaction ID</th>
+                    <th className="p-4">Scholar</th>
+                    <th className="p-4">Item / Plan</th>
+                    <th className="p-4">Amount</th>
+                    <th className="p-4">Provider</th>
+                    <th className="p-4">Status</th>
+                    <th className="p-4">Signature</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {payments.map((p) => (
+                    <tr key={p.id} className="hover:bg-slate-800/30 transition-colors">
+                      <td className="p-4 font-mono text-slate-300">{p.id}</td>
+                      <td className="p-4 font-bold text-white">{p.student_name}</td>
+                      <td className="p-4 text-slate-300">{p.item_title}</td>
+                      <td className="p-4 font-bold text-white">{formatCurrency(p.amount)}</td>
+                      <td className="p-4 uppercase text-slate-400 font-semibold">{p.provider}</td>
+                      <td className="p-4">
+                        <StatusBadge status={p.status} />
+                      </td>
+                      <td className="p-4 font-mono text-[10px] text-emerald-400">
+                        {p.signature ? 'Verified' : 'Pending'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
