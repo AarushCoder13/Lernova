@@ -59,7 +59,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onSuccess, onBackToHome })
   };
 
   return (
-    <div className="min-h-screen bg-learnova-navy-950 flex flex-col justify-center items-center px-4 relative py-12">
+    <div
+      className="min-h-screen bg-learnova-navy-950 flex flex-col justify-center items-center px-4 relative py-8 sm:py-12"
+      style={{
+        paddingTop: 'max(2rem, env(safe-area-inset-top, 2rem))',
+        paddingBottom: 'max(2rem, env(safe-area-inset-bottom, 2rem))',
+      }}
+    >
       {/* Background glow */}
       <div className="absolute w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
 

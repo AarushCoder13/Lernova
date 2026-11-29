@@ -151,7 +151,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {/* Drawer container */}
           <div className="relative w-80 max-w-[85vw] bg-learnova-navy-900 border-r border-slate-800 h-full flex flex-col justify-between shadow-2xl z-10 animate-in slide-in-from-left duration-250">
             {/* Drawer Header */}
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between">
+            <div
+              className="p-4 border-b border-slate-800 flex items-center justify-between"
+              style={{
+                paddingTop: 'max(1rem, env(safe-area-inset-top, 1rem))',
+              }}
+            >
               <div className="flex items-center gap-2.5">
                 <img
                   src="/logo.png"

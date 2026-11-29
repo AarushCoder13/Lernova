@@ -11,8 +11,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
   const { user, role, signOut } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 bg-learnova-navy-900/90 backdrop-blur-md border-b border-slate-800">
-      <div className="px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header
+      className="sticky top-0 z-40 bg-learnova-navy-900/95 backdrop-blur-md border-b border-slate-800"
+      style={{
+        paddingTop: 'max(0px, env(safe-area-inset-top, 0px))',
+      }}
+    >
+      <div className="px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
         {/* Brand / Logo + Hamburger on Mobile */}
         <div className="flex items-center gap-2 sm:gap-3">
           {onOpenMobileMenu && (

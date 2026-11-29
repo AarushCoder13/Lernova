@@ -30,7 +30,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterDashboard, onGo
   return (
     <div className="min-h-screen bg-learnova-navy-950 text-white flex flex-col selection:bg-blue-600 selection:text-white">
       {/* Top Navigation */}
-      <header className="border-b border-slate-800/80 bg-learnova-navy-900/60 backdrop-blur-md sticky top-0 z-50">
+      <header
+        className="border-b border-slate-800/80 bg-learnova-navy-900/60 backdrop-blur-md sticky top-0 z-50"
+        style={{
+          paddingTop: 'max(0px, env(safe-area-inset-top, 0px))',
+        }}
+      >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <img
